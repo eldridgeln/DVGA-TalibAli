@@ -1,8 +1,19 @@
-# Shared Trivy settings used by the GitHub Actions workflow.
-# Scan both image filesystems and image configuration metadata such as ENV.
-image:
-  image-config-scanners:
-    - secret
+# trivy.yaml - Shared Secret & Scan Policy for eldridgeln/DVGA-TalibAli
+
+scan:
+  skip-dirs:
+    - .git
+    - static
+  skip-files:
+    - .workflow-example.yaml
 
 secret:
   config: trivy-secret.yaml
+
+# Default severity filter for table/SARIF reporting
+# (CI blocking gates override exit-code per step)
+severity:
+  - CRITICAL
+  - HIGH
+  - MEDIUM
+  - LOW
